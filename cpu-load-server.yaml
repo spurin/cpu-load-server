@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: cpu-load-server
+  labels:
+    app: cpu-load-server
+spec:
+  selector:
+    matchLabels:
+      app: cpu-load-server
+  template:
+    metadata:
+      labels:
+        app: cpu-load-server
+    spec:
+      containers:
+      - name: cpu-load-server
+        image: spurin/cpu-load-server:1.0
+        ports:
+        - containerPort: 8080
+        resources:
+          requests:
+            cpu: 200m
+          limits:
+            cpu: 500m
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: cpu-load-server
+  labels:
+    app: cpu-load-server
+spec:
+  selector:
+    app: cpu-load-server
+  ports:
+  - port: 80
+    targetPort: 8080

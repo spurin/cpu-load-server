@@ -1,0 +1,14 @@
+# A VerticalPodAutoscaler for cpu-load-server, in recommendation-only mode.
+# It needs the Vertical Pod Autoscaler installed in the cluster, see:
+# https://github.com/kubernetes/autoscaler/tree/master/vertical-pod-autoscaler
+apiVersion: autoscaling.k8s.io/v1
+kind: VerticalPodAutoscaler
+metadata:
+  name: cpu-load-server
+spec:
+  targetRef:
+    apiVersion: apps/v1
+    kind: Deployment
+    name: cpu-load-server
+  updatePolicy:
+    updateMode: "Off"
